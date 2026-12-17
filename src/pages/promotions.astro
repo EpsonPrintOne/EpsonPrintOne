@@ -1,0 +1,210 @@
+---
+import PlanCard from "@/components/PlanCard.astro";
+import { formatMonthlyFee } from "@/data/plans";
+import {
+  eligiblePlans,
+  escapeTheHeat as promo,
+  formatGiftValue,
+  ineligiblePlans,
+} from "@/data/promotions";
+import Base from "@/layouts/Base.astro";
+import { Image } from "astro:assets";
+
+const giftValue = formatGiftValue(promo.giftValue);
+const eligibleNames = eligiblePlans.map((plan) => plan.name);
+const eligibleList = `${eligibleNames.slice(0, -1).join(", ")} and ${eligibleNames.at(-1)}`;
+const lowestEligible = eligiblePlans[0];
+
+const terms = [
+  `This promotion applies to new subscriptions to the ${eligibleList} plans. ${ineligiblePlans
+    .map((plan) => plan.name)
+    .join(", ")} subscriptions are not eligible.`,
+  `Each eligible subscription receives one (1) ${promo.giftName} (worth ${giftValue}).`,
+  "The free gift is available while stocks last.",
+  "The free gift will be handed over by our installation engineer during printer delivery and setup. It will not be delivered separately.",
+  "The free gift is not exchangeable for cash, credit or other items.",
+  "Print-IQ Singapore Pte Ltd reserves the right to amend these terms or end the promotion without prior notice.",
+  "All subscriptions are subject to the PrintOne subscription terms and conditions.",
+];
+---
+
+<Base
+  title="Promotions"
+  meta_title={`${promo.title} | Free ${promo.giftName} | PrintOne Promotions`}
+  description={`Subscribe to ${lowestEligible.name} or above and get a FREE ${promo.giftName} worth ${giftValue}. While stocks last.`}
+  image={promo.images.hero}
+>
+  <!-- Hero -->
+  <section class="bg-gradient-to-b from-light to-white pt-10 pb-10 lg:pt-14 lg:pb-14">
+    <div class="container">
+      <div class="grid items-center gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <p class="mb-3 text-sm font-bold uppercase tracking-widest text-primary">
+            PrintOne Holiday Promotion
+          </p>
+          <h1 class="mb-4 font-primary font-bold">{promo.title}</h1>
+          <p class="mb-3 text-xl">
+            Get a <strong class="text-red-600">FREE {promo.giftName}</strong> worth
+            <strong class="text-text-dark">{giftValue}</strong> with every subscription of
+            <strong class="text-text-dark">{lowestEligible.name} and above</strong>.
+          </p>
+          <p class="mb-6 text-sm font-semibold text-red-600">
+            While stocks last. Terms &amp; conditions apply.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="#plans" class="btn btn-primary">Choose Your Plan</a>
+            <a href="#terms" class="btn btn-outline-primary">View Terms</a>
+          </div>
+        </div>
+        <div class="lg:col-span-7">
+          <Image
+            src={promo.images.hero}
+            alt={promo.images.heroAlt}
+            width={1200}
+            height={896}
+            loading="eager"
+            class="w-full rounded-md shadow-xl"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The gift -->
+  <section class="bg-white py-12 lg:py-16">
+    <div class="container">
+      <div class="mx-auto mb-10 max-w-3xl text-center">
+        <p class="mb-2 text-sm font-bold uppercase tracking-widest text-primary">
+          Your free gift
+        </p>
+        <h2 class="mb-3">{promo.giftName}</h2>
+        <p class="text-lg">
+          Worth <strong class="text-text-dark">{giftValue}</strong> - a powerful, pocket-sized fan
+          for the commute, travel and the great outdoors.
+        </p>
+      </div>
+      <div class="grid items-center gap-8 lg:grid-cols-2">
+        <div class="grid grid-cols-3 gap-3">
+          {
+            promo.images.giftPhotos.map((photo) => (
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                width={384}
+                height={512}
+                class="w-full rounded-md border border-border object-cover"
+              />
+            ))
+          }
+        </div>
+        <ul class="space-y-3">
+          {
+            promo.giftFeatures.map((feature) => (
+              <li class="flex items-start gap-3 text-lg">
+                <span class="mt-1 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">
+                  ✓
+                </span>
+                <span class="text-text-dark">{feature}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- How you receive it -->
+  <section class="bg-primary py-12 text-white">
+    <div class="container">
+      <h2 class="mb-8 text-center text-white">How You Get Your Free Fan</h2>
+      <div class="grid gap-6 text-center md:grid-cols-3">
+        {
+          [
+            {
+              step: "1",
+              title: `Subscribe to ${lowestEligible.name} or above`,
+              text: "Choose an eligible plan and complete your subscription online.",
+            },
+            {
+              step: "2",
+              title: "We deliver and set up your printer",
+              text: "Our installation engineer delivers and installs your Epson printer.",
+            },
+            {
+              step: "3",
+              title: "Receive your free fan",
+              text: `Your ${promo.giftName} is handed to you during delivery and setup.`,
+            },
+          ].map((item) => (
+            <div class="rounded-md bg-white/10 p-6">
+              <span class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-lg font-extrabold text-primary">
+                {item.step}
+              </span>
+              <h3 class="h5 mb-2 text-white">{item.title}</h3>
+              <p class="text-white/85">{item.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Eligible plans -->
+  <section id="plans" class="scroll-mt-20 section">
+    <div class="container">
+      <div class="mx-auto mb-10 max-w-3xl text-center">
+        <h2 class="mb-3">Eligible PrintOne Plans</h2>
+        <p>
+          One printer, one plan, one bill - with your free {promo.giftName} included. Plans start
+          from {formatMonthlyFee(lowestEligible.monthlyFee)}/month.
+        </p>
+      </div>
+      <div class="row gy-8 justify-center">
+        {
+          eligiblePlans.map((plan) => (
+            <div class="sm:col-6 lg:col-4">
+              <div class="relative h-full">
+                <span class="absolute -top-3 right-4 z-10 rounded-full bg-red-600 px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-white shadow">
+                  + Free Fan
+                </span>
+                <PlanCard plan={plan} showMoreInfo />
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Second artwork -->
+  <section class="bg-light py-12">
+    <div class="container">
+      <div class="mx-auto max-w-4xl text-center">
+        <Image
+          src={promo.images.secondary}
+          alt={promo.images.secondaryAlt}
+          width={1200}
+          height={896}
+          class="mb-6 w-full rounded-md shadow-lg"
+        />
+        <a href="#plans" class="btn btn-primary">Subscribe &amp; Claim Your Free Fan</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Terms -->
+  <section id="terms" class="scroll-mt-20 bg-white py-12">
+    <div class="container">
+      <div class="mx-auto max-w-3xl">
+        <h2 class="h3 mb-4">Terms &amp; Conditions</h2>
+        <ol class="list-decimal space-y-2 pl-5 text-sm leading-relaxed">
+          {terms.map((term) => <li>{term}</li>)}
+        </ol>
+        <p class="mt-4 text-xs text-text-light">
+          JisuLife is a trademark of its respective owner. Product images are for illustration
+          purposes.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

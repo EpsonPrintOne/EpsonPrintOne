@@ -17,6 +17,10 @@
       "url": "/pea"
     },
     {
+      "name": "Promotions",
+      "url": "/promotions"
+    },
+    {
       "name": "How It Works",
       "url": "/how-it-works"
     },
@@ -68,6 +72,10 @@
         {
           "name": "PIQ Epson Advantage",
           "url": "/pea"
+        },
+        {
+          "name": "Promotions",
+          "url": "/promotions"
         },
         {
           "name": "How It Works",
