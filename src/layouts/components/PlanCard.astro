@@ -1,22 +1,43 @@
 ---
 import { formatMonthlyPages, type Plan } from "@/data/plans";
+import { escapeTheHeat, isPromoPlan } from "@/data/promotions";
 import { Image } from "astro:assets";
 
 interface Props {
   plan: Plan;
   showMoreInfo?: boolean;
+  /** Show the free-gift promotion badge when this plan qualifies. */
+  showPromo?: boolean;
 }
 
-const { plan, showMoreInfo = false } = Astro.props;
+const { plan, showMoreInfo = false, showPromo = false } = Astro.props;
+const promoBadge = showPromo && isPromoPlan(plan.slug);
 ---
 
 <div
-  class={`h-full rounded-sm border py-8 px-6 text-center bg-body dark:bg-darkmode-secondary ${
+  class={`relative h-full rounded-sm border py-8 px-6 text-center bg-body dark:bg-darkmode-secondary ${
     plan.featured
       ? "recommended border-primary dark:border-darkmode-primary"
       : "border-border dark:border-none"
   }`}
 >
+  {
+    promoBadge && (
+      <a
+        href="/promotions"
+        class="absolute -top-4 -right-2 z-10 transition hover:scale-105"
+        title="Free gift with this plan - see promotion"
+      >
+        <Image
+          src={escapeTheHeat.images.badge}
+          alt={escapeTheHeat.images.badgeAlt}
+          width={150}
+          height={150}
+          class="h-24 w-24 drop-shadow-lg"
+        />
+      </a>
+    )
+  }
   {
     plan.badge && (
       <span class="mb-4 inline-block rounded-full bg-primary dark:bg-darkmode-primary px-4 py-1 text-sm font-medium text-white">

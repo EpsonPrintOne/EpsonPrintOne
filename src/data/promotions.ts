@@ -9,6 +9,8 @@ export const escapeTheHeat = {
   /** First plan (by plans.ts order) that qualifies; every plan after it also qualifies. */
   minimumPlanSlug: "lite-plus",
   images: {
+    badge: "/images/promotions/escape-the-heat/free-fan-badge.png",
+    badgeAlt: "FREE JisuLife Life9 Portable Fan worth $39.90",
     hero: "/images/promotions/escape-the-heat/escape-the-heat-holiday.jpg",
     heroAlt:
       "Escape the heat for your holidays - free JisuLife Life9 Portable Fan worth $39.90 with every PrintOne Lite Plus subscription and above",
@@ -46,3 +48,9 @@ export const eligiblePlans: Plan[] = plans.slice(minimumIndex);
 export const ineligiblePlans: Plan[] = plans.slice(0, minimumIndex);
 
 export const formatGiftValue = (value: number) => `$${value.toFixed(2)}`;
+
+export const isPromoPlan = (slug: string) => eligiblePlans.some((plan) => plan.slug === slug);
+
+/** The eligible subscription plan that includes this printer model, if any. */
+export const promoPlanForModel = (model: string) =>
+  eligiblePlans.find((plan) => plan.model === model);

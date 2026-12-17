@@ -10,6 +10,7 @@ import {
   printers,
   promoPrice,
 } from "@/data/buyPrinters";
+import { escapeTheHeat, promoPlanForModel } from "@/data/promotions";
 import { Image } from "astro:assets";
 
 const WHATSAPP_LINK = "https://api.whatsapp.com/send?phone=6590078759";
@@ -195,9 +196,26 @@ const faqQuestions = [
       </div>
       <div class="row gy-8">
         {
-          printers.map((printer) => (
+          printers.map((printer) => {
+            const promoPlan = promoPlanForModel(printer.model);
+            return (
             <div class="sm:col-6 lg:col-4">
-              <div class="h-full rounded-sm border border-border dark:border-none py-8 px-6 text-center bg-body dark:bg-darkmode-secondary">
+              <div class="relative h-full rounded-sm border border-border dark:border-none py-8 px-6 text-center bg-body dark:bg-darkmode-secondary">
+                {promoPlan && (
+                  <a
+                    href="/promotions"
+                    class="absolute -top-4 -right-2 z-10 transition hover:scale-105"
+                    title={`Free gift when you subscribe to ${promoPlan.name}`}
+                  >
+                    <Image
+                      src={escapeTheHeat.images.badge}
+                      alt={escapeTheHeat.images.badgeAlt}
+                      width={150}
+                      height={150}
+                      class="h-24 w-24 drop-shadow-lg"
+                    />
+                  </a>
+                )}
                 <Image
                   src={printer.image}
                   alt={printer.model}
@@ -226,6 +244,18 @@ const faqQuestions = [
                   </p>
                 )}
                 <p class="mb-6 text-sm">{printer.description}</p>
+                {promoPlan && (
+                  <p class="-mt-3 mb-5 rounded-md bg-red-50 px-3 py-2 text-xs font-semibold text-red-700">
+                    Subscribe to{" "}
+                    <a href={`/subscribe/${promoPlan.slug}`} class="underline">
+                      {promoPlan.name}
+                    </a>{" "}
+                    and get a FREE {escapeTheHeat.giftName}.{" "}
+                    <a href="/promotions" class="underline">
+                      Details
+                    </a>
+                  </p>
+                )}
                 <div class="flex flex-wrap justify-center gap-3">
                   <a href={printer.paymentLink} class="btn-primary">
                     Buy Now
@@ -239,7 +269,8 @@ const faqQuestions = [
                 </div>
               </div>
             </div>
-          ))
+            );
+          })
         }
       </div>
     </div>
