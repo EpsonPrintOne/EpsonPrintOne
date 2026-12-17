@@ -38,7 +38,7 @@ const terms = [
   <section class="bg-gradient-to-b from-light to-white pt-10 pb-10 lg:pt-14 lg:pb-14">
     <div class="container">
       <div class="grid items-center gap-8 lg:grid-cols-12">
-        <div class="lg:col-span-5">
+        <div class="lg:col-span-7">
           <p class="mb-3 text-sm font-bold uppercase tracking-widest text-primary">
             PrintOne Holiday Promotion
           </p>
@@ -56,14 +56,14 @@ const terms = [
             <a href="#terms" class="btn btn-outline-primary">View Terms</a>
           </div>
         </div>
-        <div class="lg:col-span-7">
+        <div class="lg:col-span-5">
           <Image
             src={promo.images.hero}
             alt={promo.images.heroAlt}
-            width={1200}
-            height={896}
+            width={895}
+            height={1120}
             loading="eager"
-            class="w-full rounded-md shadow-xl"
+            class="mx-auto w-full max-w-md rounded-md shadow-xl"
           />
         </div>
       </div>
@@ -174,12 +174,12 @@ const terms = [
   <!-- Second artwork -->
   <section class="bg-light py-12">
     <div class="container">
-      <div class="mx-auto max-w-4xl text-center">
+      <div class="mx-auto max-w-md text-center">
         <Image
           src={promo.images.secondary}
           alt={promo.images.secondaryAlt}
-          width={1200}
-          height={896}
+          width={895}
+          height={1120}
           class="mb-6 w-full rounded-md shadow-lg"
         />
         <a href="#plans" class="btn btn-primary">Subscribe &amp; Claim Your Free Fan</a>
